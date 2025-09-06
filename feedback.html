@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Feedback Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+      * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 0;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #667eea;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .back-btn {
+      padding: 0.5rem 1rem;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .main-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    .form-section {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      margin-bottom: 3rem;
+    }
+
+    .feedback-section {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      color: #333;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: #444;
+    }
+
+    .category-badge {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: #555;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid #e1e5e9;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      background: white;
+    }
+
+    .rating-container {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .rating-star {
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #ddd;
+      transition: all 0.2s ease;
+    }
+
+    .rating-star:hover,
+    .rating-star.active {
+      color: #ffd700;
+      transform: scale(1.1);
+    }
+
+    .sub-options-container {
+      margin-top: 0.5rem;
+    }
+
+    .sub-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem;
+      margin-bottom: 0.5rem;
+      background: #f8f9fa;
+      border: 2px solid #e1e5e9;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    .sub-option:hover {
+      background: #e9ecef;
+      border-color: #667eea;
+    }
+
+    .sub-option.selected {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border-color: #667eea;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .sub-option input[type="radio"] {
+      display: none;
+    }
+
+    .sub-option-icon {
+      font-size: 1.2rem;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .sub-option-text {
+      flex: 1;
+    }
+
+    
+
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .controls {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1rem;
+      background: #f8f9fa;
+      border: 2px solid #e1e5e9;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: #667eea;
+      color: white;
+      border-color: #667eea;
+    }
+
+    .feedback-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .feedback-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      border-left: 4px solid #667eea;
+      transition: all 0.3s ease;
+      animation: slideIn 0.5s ease-out;
+    }
+
+    .feedback-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+
+    .feedback-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .user-details h4 {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 0.2rem;
+    }
+
+    .user-details small {
+      color: #666;
+      font-size: 0.8rem;
+    }
+
+    .hostel-info {
+      background: #f8f9fa;
+      padding: 0.5rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: #666;
+      margin-top: 0.5rem;
+    }
+
+    .rating-display {
+      color: #ffd700;
+      font-size: 1.2rem;
+    }
+
+    .feedback-content {
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .specific-issue {
+      background: #f8f9fa;
+      padding: 0.5rem;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      border-left: 3px solid #667eea;
+    }
+
+    .comments {
+      font-style: italic;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #666;
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      color: #ddd;
+      margin-bottom: 1rem;
+    }
+
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 768px) {
+      .main-container {
+        padding: 0 1rem;
+      }
+
+      .form-section,
+      .feedback-section {
+        padding: 1.5rem;
+      }
+
+      .header-content {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .controls {
+        flex-direction: column;
+      }
+
+      .search-box {
+        min-width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-content">
+      <a href="index.html" class="logo">
+        <i class="fas fa-comments"></i>
+        Hostel Feedback Hub
+      </a>
+      <a href="index.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+        Back to Categories
+      </a>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <div class="form-section">
+      <div class="category-badge" id="categoryBadge">Category</div>
+      <h1 id="categoryTitle">Hostel Feedback</h1>
+      <p style="color: #666; margin-bottom: 2rem;">Share your detailed feedback to help us improve hostel services.</p>
+      
+      <div class="success-message" id="successMessage">
+        <i class="fas fa-check-circle"></i>
+        Thank you! Your feedback has been submitted successfully.
+      </div>
+
+      <form id="feedbackForm">
+        <div class="form-group">
+          <label for="studentName">Student Name</label>
+          <input type="text" id="studentName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="rollNo">Roll Number</label>
+          <input type="text" id="rollNo" placeholder="Enter your roll number" required>
+        </div>
+
+        <div class="form-group">
+          <label for="hostelName">Hostel Name</label>
+          <select id="hostelName" required>
+            <option value="">Select Hostel</option>
+            <option value="Boys Hostel">Boys Hostel</option>
+            <option value="Girls Hostel">Girls Hostel</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="roomNo">Room Number</label>
+          <input type="text" id="roomNo" placeholder="Enter your room number" required>
+        </div>
+
+        <div class="form-group">
+          <label>Rating</label>
+          <div class="rating-container" id="ratingContainer">
+            <i class="fas fa-star rating-star" data-rating="1"></i>
+            <i class="fas fa-star rating-star" data-rating="2"></i>
+            <i class="fas fa-star rating-star" data-rating="3"></i>
+            <i class="fas fa-star rating-star" data-rating="4"></i>
+            <i class="fas fa-star rating-star" data-rating="5"></i>
+          </div>
+          <input type="hidden" id="rating" required>
+        </div>
+
+        <div class="form-group">
+          <label>Specific Issue</label>
+          <div id="subOptionsContainer" class="sub-options-container"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="comments">Additional Comments</label>
+          <textarea id="comments" rows="4" placeholder="Share any additional details, suggestions, or experiences..." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span class="btn-text">Submit Feedback</span>
+          <span class="loading" style="display: none;"></span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="feedback-section">
+    <h2>Recent Feedback</h2>
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search feedback...">
+      </div>
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="5">5★</button>
+      <button class="filter-btn" data-filter="4">4★</button>
+      <button class="filter-btn" data-filter="3">3★</button>
+      <button class="filter-btn" data-filter="2">2★</button>
+      <button class="filter-btn" data-filter="1">1★</button>
+    </div>
+    <div class="feedback-grid" id="feedbackGrid">
+      <div class="empty-state">
+        <i class="fas fa-inbox"></i>
+        <h3>No feedback yet</h3>
+        <p>Be the first to share your thoughts!</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    class HostelFeedbackForm {
+      constructor() {
+        this.category = this.getCategoryFromURL();
+        this.feedbacks = JSON.parse(localStorage.getItem("hostelFeedbacks")) || [];
+        this.currentFilter = 'all';
+        this.currentSearch = '';
+
+        this.initializeElements();
+        this.bindEvents();
+        this.updateCategoryInfo();
+        this.renderFeedbacks();
+      }
+
+      getCategoryFromURL() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get("category") || "General";
+      }
+
+      initializeElements() {
+        this.form = document.getElementById('feedbackForm');
+        this.feedbackGrid = document.getElementById('feedbackGrid');
+        this.searchInput = document.getElementById('searchInput');
+        this.filterBtns = document.querySelectorAll('.filter-btn');
+        this.ratingStars = document.querySelectorAll('.rating-star');
+        this.ratingInput = document.getElementById('rating');
+        this.successMessage = document.getElementById('successMessage');
+        this.submitBtn = document.getElementById('submitBtn');
+        this.categoryTitle = document.getElementById('categoryTitle');
+        this.categoryBadge = document.getElementById('categoryBadge');
+        this.subOptionsContainer = document.getElementById('subOptionsContainer');
+      }
+
+      bindEvents() {
+        this.form.addEventListener('submit', (e) => this.handleSubmit(e));
+        this.searchInput.addEventListener('input', (e) => this.handleSearch(e));
+        this.filterBtns.forEach(btn => btn.addEventListener('click', (e) => this.handleFilter(e)));
+        this.ratingStars.forEach(star => {
+          star.addEventListener('click', (e) => this.handleRating(e));
+          star.addEventListener('mouseenter', (e) => this.handleStarHover(e));
+          star.addEventListener('mouseleave', () => this.handleStarLeave());
+        });
+      }
+
+      updateCategoryInfo() {
+        this.categoryTitle.textContent = `${this.category} Feedback`;
+        this.categoryBadge.textContent = this.category;
+        this.loadSubOptions();
+      }
+
+      getSubOptions() {
+        const subOptions = {
+          'Food': [
+            { id: 'rice_not_cooked', text: 'Rice not cooked well', icon: '🍚' },
+            { id: 'mosquito_curry', text: 'Mosquito in curry', icon: '🦟' },
+            { id: 'less_quantity', text: 'Less quantity', icon: '🍛' },
+            { id: 'other', text: 'Other (Text box)', icon: '✍️' }
+          ],
+          'Water': [
+            { id: 'no_water', text: 'No water supply', icon: '🚰' },
+            { id: 'dirty_water', text: 'Dirty water', icon: '💧' },
+            { id: 'low_pressure', text: 'Low water pressure', icon: '💦' },
+            { id: 'other', text: 'Other (Text box)', icon: '✍️' }
+          ],
+          'Electricity': [
+            { id: 'power_cut', text: 'Frequent power cuts', icon: '⚡' },
+            { id: 'voltage_issue', text: 'Voltage fluctuations', icon: '🔌' },
+            { id: 'fan_not_working', text: 'Fan not working', icon: '💨' },
+            { id: 'other', text: 'Other (Text box)', icon: '✍️' }
+          ],
+          'Cleanliness': [
+            { id: 'room_dirty', text: 'Room not cleaned', icon: '🧹' },
+            { id: 'bathroom_dirty', text: 'Bathroom dirty', icon: '🚿' },
+            { id: 'garbage_not_collected', text: 'Garbage not collected', icon: '🗑️' },
+            { id: 'other', text: 'Other (Text box)', icon: '✍️' }
+          ],
+          'Others': [
+            { id: 'wifi_issue', text: 'WiFi problems', icon: '📶' },
+            { id: 'security_issue', text: 'Security concerns', icon: '🔒' },
+            { id: 'staff_behavior', text: 'Staff behavior', icon: '👥' },
+            { id: 'other', text: 'Other (Text box)', icon: '✍️' }
+          ]
+        };
+        return subOptions[this.category] || [];
+      }
+
+      loadSubOptions() {
+        const subOptions = this.getSubOptions();
+        this.subOptionsContainer.innerHTML = '';
+        subOptions.forEach(option => {
+          const subOptionDiv = document.createElement('div');
+          subOptionDiv.className = 'sub-option';
+          subOptionDiv.innerHTML = `
+            <input type="radio" name="subOption" id="${option.id}" value="${option.text}">
+            <span class="sub-option-icon">${option.icon}</span>
+            <span class="sub-option-text">${option.text}</span>
+          `;
+          subOptionDiv.addEventListener('click', () => this.handleSubOptionClick(subOptionDiv, option));
+          this.subOptionsContainer.appendChild(subOptionDiv);
+        });
+      }
+
+      handleSubOptionClick(subOptionDiv, option) {
+        document.querySelectorAll('.sub-option').forEach(opt => {
+          opt.classList.remove('selected');
+          opt.querySelector('input[type="radio"]').checked = false;
+        });
+        subOptionDiv.classList.add('selected');
+        subOptionDiv.querySelector('input[type="radio"]').checked = true;
+      }
+
+      handleRating(e) {
+        const rating = parseInt(e.target.dataset.rating);
+        this.ratingInput.value = rating;
+        this.updateRatingDisplay(rating);
+      }
+
+      handleStarHover(e) {
+        const rating = parseInt(e.target.dataset.rating);
+        this.updateRatingDisplay(rating, true);
+      }
+
+      handleStarLeave() {
+        const currentRating = parseInt(this.ratingInput.value) || 0;
+        this.updateRatingDisplay(currentRating);
+      }
+
+      updateRatingDisplay(rating) {
+        this.ratingStars.forEach((star, index) => {
+          if (index < rating) star.classList.add('active');
+          else star.classList.remove('active');
+        });
+      }
+
+      handleSubmit(e) {
+        e.preventDefault();
+
+        const selectedSubOption = document.querySelector('input[name="subOption"]:checked');
+        const specificIssue = selectedSubOption ? selectedSubOption.value : '';
+
+        const feedbackData = {
+          category: this.category,
+          studentName: document.getElementById('studentName').value,
+          rollNo: document.getElementById('rollNo').value,
+          hostelName: document.getElementById('hostelName').value,
+          roomNo: document.getElementById('roomNo').value,
+          rating: parseInt(this.ratingInput.value),
+          specificIssue: specificIssue,
+          comments: document.getElementById('comments').value,
+          createdAt: new Date().toISOString()
+        };
+
+        this.feedbacks.unshift(feedbackData);
+        localStorage.setItem("hostelFeedbacks", JSON.stringify(this.feedbacks));
+
+        this.showSuccessMessage();
+        this.form.reset();
+        this.ratingInput.value = '';
+        this.updateRatingDisplay(0);
+        this.renderFeedbacks();
+      }
+
+      handleSearch(e) {
+        this.currentSearch = e.target.value.toLowerCase();
+        this.renderFeedbacks();
+      }
+
+      handleFilter(e) {
+        this.currentFilter = e.target.dataset.filter;
+        this.filterBtns.forEach(btn => btn.classList.remove('active'));
+        e.target.classList.add('active');
+        this.renderFeedbacks();
+      }
+
+      getFilteredFeedbacks() {
+        let filtered = this.feedbacks.filter(f => f.category === this.category);
+
+        if (this.currentSearch) {
+          filtered = filtered.filter(feedback =>
+            feedback.studentName.toLowerCase().includes(this.currentSearch) ||
+            feedback.comments.toLowerCase().includes(this.currentSearch) ||
+            feedback.rollNo.toLowerCase().includes(this.currentSearch) ||
+            feedback.hostelName.toLowerCase().includes(this.currentSearch)
+          );
+        }
+
+        if (this.currentFilter !== 'all') {
+          const rating = parseInt(this.currentFilter);
+          filtered = filtered.filter(feedback => feedback.rating === rating);
+        }
+
+        return filtered;
+      }
+
+      renderFeedbacks() {
+        const filteredFeedbacks = this.getFilteredFeedbacks();
+
+        if (filteredFeedbacks.length === 0) {
+          this.feedbackGrid.innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-search"></i>
+              <h3>No feedback found</h3>
+              <p>Try adjusting your search or filter criteria.</p>
+            </div>
+          `;
+          return;
+        }
+
+        this.feedbackGrid.innerHTML = filteredFeedbacks.map(feedback => `
+          <div class="feedback-card">
+            <div class="feedback-header">
+              <div class="user-info">
+                <div class="user-avatar">${feedback.studentName.charAt(0).toUpperCase()}</div>
+                <div class="user-details">
+                  <h4>${feedback.studentName}</h4>
+                  <small>Roll No: ${feedback.rollNo}</small>
+                  <div class="hostel-info">${feedback.hostelName} • Room ${feedback.roomNo}</div>
+                </div>
+              </div>
+              <div class="rating-display">
+                ${'★'.repeat(feedback.rating)}${'☆'.repeat(5 - feedback.rating)}
+              </div>
+            </div>
+            <div class="feedback-content">
+              <div class="specific-issue"><strong>Issue:</strong> ${feedback.specificIssue || 'Not specified'}</div>
+              <div class="comments"><strong>Comments:</strong> "${feedback.comments}"</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      showSuccessMessage() {
+        this.successMessage.style.display = 'block';
+        setTimeout(() => { this.successMessage.style.display = 'none'; }, 3000);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => new HostelFeedbackForm());
+  </script>
+</body>
+</html>
